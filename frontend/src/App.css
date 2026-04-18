@@ -1,0 +1,1203 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.login-box {
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-box h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.login-box h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  direction: rtl;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.user-info {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.role-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.role-badge.admin {
+  background: #28a745;
+  color: white;
+}
+
+.role-badge.viewer {
+  background: #ffc107;
+  color: #333;
+}
+
+.logout-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.month-table-container {
+  background: white;
+  border-radius: 10px;
+  overflow: auto;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.month-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.month-table th {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.month-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.date-cell {
+  font-weight: bold;
+  background: #f8f9fa;
+}
+
+.editable-input, .note-input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.total-row {
+  background: #e8f4f8;
+  font-weight: bold;
+}
+
+.total-label {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.revenue-total {
+  color: #28a745;
+}
+
+.expense-total {
+  color: #dc3545;
+}
+
+.profit-section {
+  margin-bottom: 20px;
+}
+
+.profit-box {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+}
+
+.profit-calculation {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.profit-calculation .revenue {
+  color: #a5d6a5;
+}
+
+.profit-calculation .expense {
+  color: #ffabab;
+}
+
+.profit-calculation .result {
+  color: #ffd700;
+}
+
+.distribution-section {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.distribution-section h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.distribution-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.distribution-card {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  border-right: 4px solid #007bff;
+}
+
+.partner-name {
+  display: block;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.partner-profit.positive {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.partner-profit.negative {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.close-month-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.close-month-btn {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.close-month-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.close-month-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.closed-badge {
+  background: #28a745;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.closed-row {
+  background-color: #f5f5f5;
+  color: #999;
+}
+
+.flash-message {
+  background: #28a745;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+  animation: fadeOut 3s forwards;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .month-table {
+    font-size: 12px;
+  }
+  .month-table th, .month-table td {
+    padding: 6px;
+  }
+}/* تبويبات */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: #f0f2f5;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.tabs button.active {
+  background: #007bff;
+  color: white;
+}
+
+/* مصروفات الشركاء */
+.partners-expenses-container {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.balance-calculation-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #eee;
+}
+
+.balance-calculation-section h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.balance-card {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  border-right: 4px solid #007bff;
+}
+
+.balance-card h4 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 18px;
+}
+
+.balance-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.balance-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.balance-line.total {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid #007bff;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.balance-line .positive {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.balance-line .negative {
+  color: #dc3545;
+  font-weight: bold;
+}
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: #f0f2f5;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.tabs button.active {
+  background: #007bff;
+  color: white;
+}
+
+.partners-expenses-container {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  overflow-x: auto;
+}
+
+.balance-calculation-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #eee;
+}
+
+.balance-calculation-section h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.balance-card {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  border-right: 4px solid #007bff;
+}
+
+.balance-card h4 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 18px;
+}
+
+.balance-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.balance-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.balance-line.total {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid #007bff;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.balance-line .positive {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.balance-line .negative {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.month-table {
+  min-width: 600px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.month-table th, .month-table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.date-cell {
+  background: #f8f9fa;
+  font-weight: bold;
+}
+
+.amount-cell .editable-input, .note-cell .note-input {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.total-row {
+  background: #e8f4f8;
+  font-weight: bold;
+}
+
+.revenue-total {
+  color: #28a745;
+}
+
+.expense-total {
+  color: #dc3545;
+}
+
+.close-month-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.close-month-btn {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.close-month-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.closed-badge {
+  background: #28a745;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.closed-row {
+  background-color: #f5f5f5;
+  color: #999;
+}
+
+.flash-message {
+  background: #28a745;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+  animation: fadeOut 3s forwards;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .month-table {
+    font-size: 12px;
+  }
+  .month-table th, .month-table td {
+    padding: 6px;
+  }
+  .balance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* شريط الرصيد الجاري */
+.balance-bar {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.balance-card-item {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  color: white;
+  min-width: 180px;
+  transition: transform 0.2s;
+}
+
+.balance-card-item:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.balance-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.balance-amount {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.quick-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quick-input {
+  flex: 2;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 14px;
+  background: white;
+  color: #333;
+}
+
+.quick-btn {
+  flex: 1;
+  padding: 8px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.quick-btn:hover {
+  background: #218838;
+}
+/* شريط الرصيد الجاري */
+.balance-bar {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.balance-card-item {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  color: white;
+  min-width: 180px;
+  transition: transform 0.2s;
+}
+
+.balance-card-item:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.balance-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.balance-amount {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.quick-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quick-input {
+  flex: 2;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 14px;
+  background: white;
+  color: #333;
+}
+
+.quick-btn {
+  flex: 1;
+  padding: 8px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.quick-btn:hover {
+  background: #218838;
+}
+.balance-bar {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+.balance-card-item {
+  flex: 1;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  color: white;
+  min-width: 180px;
+}
+.balance-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.balance-amount {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  background: rgba(0,0,0,0.2);
+  padding: 5px;
+  border-radius: 8px;
+}
+.quick-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.quick-input {
+  flex: 2;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  text-align: center;
+  background: white;
+  color: #333;
+}
+.quick-btn {
+  flex: 1;
+  padding: 8px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.balance-bar {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+.balance-card-item {
+  flex: 1;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  color: white;
+  min-width: 180px;
+}
+.balance-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.balance-amount {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  background: rgba(0,0,0,0.2);
+  padding: 5px;
+  border-radius: 8px;
+}
+.quick-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.quick-input {
+  flex: 2;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  text-align: center;
+  background: white;
+  color: #333;
+}
+.quick-btn {
+  flex: 1;
+  padding: 8px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* صفحة الأرشيف */
+.archive-container {
+  display: flex;
+  gap: 25px;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 500px;
+}
+
+.archive-sidebar {
+  width: 280px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.archive-sidebar h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 10px;
+}
+
+.months-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.month-btn {
+  width: 100%;
+  padding: 12px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: right;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.month-btn:hover {
+  background: #e8f4f8;
+  border-color: #007bff;
+}
+
+.month-btn.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.month-btn .month-profit {
+  font-size: 12px;
+  color: #28a745;
+  font-weight: normal;
+}
+
+.month-btn.active .month-profit {
+  color: #ffd700;
+}
+
+.archive-content {
+  flex: 1;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.archive-content h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.archive-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  color: #999;
+  font-size: 18px;
+}
+@media (max-width: 768px) {
+  .balance-bar { flex-direction: column; gap: 10px; }
+  .balance-card-item { min-width: auto; }
+  .tabs { flex-direction: column; }
+  .month-table { font-size: 12px; }
+  .month-table th, .month-table td { padding: 6px; }
+  .archive-container { flex-direction: column; }
+  .archive-sidebar { width: 100%; }
+  .dashboard-header { flex-direction: column; text-align: center; }
+  .user-info { justify-content: center; }
+  .quick-add { flex-direction: column; }
+  .quick-add input, .quick-add button { width: 100%; }
+}
+/* تحسين العرض على الموبايل */
+@media (max-width: 768px) {
+  /* الشريط العلوي */
+  .balance-bar {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+  
+  .balance-card-item {
+    width: 100%;
+    padding: 10px;
+  }
+  
+  .balance-name {
+    font-size: 14px;
+  }
+  
+  .balance-amount {
+    font-size: 18px;
+  }
+  
+  .quick-add {
+    flex-direction: row;
+    gap: 5px;
+  }
+  
+  .quick-input {
+    font-size: 12px;
+    padding: 6px;
+  }
+  
+  .quick-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  
+  /* الهيدر */
+  .dashboard-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  
+  .header-left h1 {
+    font-size: 20px;
+  }
+  
+  .header-left h3 {
+    font-size: 14px;
+  }
+  
+  .user-info {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .role-badge {
+    font-size: 10px;
+  }
+  
+  .logout-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  /* التبويبات */
+  .tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  
+  .tabs button {
+    flex: 1;
+    min-width: 100px;
+    font-size: 12px;
+    padding: 8px;
+  }
+  
+  /* الجداول - تمرير أفقي */
+  .month-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .month-table {
+    min-width: 600px;
+    font-size: 11px;
+  }
+  
+  .month-table th, 
+  .month-table td {
+    padding: 6px 4px;
+    white-space: nowrap;
+  }
+  
+  .editable-input, .note-input {
+    font-size: 11px;
+    padding: 4px;
+    width: 80px;
+  }
+  
+  /* مصروفات الشركاء */
+  .partners-expenses-container .month-table {
+    min-width: 800px;
+  }
+  
+  /* بطاقات التوزيع */
+  .distribution-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  
+  .distribution-card {
+    padding: 10px;
+  }
+  
+  .partner-name {
+    font-size: 14px;
+  }
+  
+  .partner-percentage {
+    font-size: 10px;
+  }
+  
+  .partner-profit {
+    font-size: 14px;
+  }
+  
+  /* الأرشيف */
+  .archive-container {
+    flex-direction: column;
+  }
+  
+  .archive-sidebar {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  
+  .archive-sidebar h3 {
+    font-size: 16px;
+  }
+  
+  .month-btn {
+    font-size: 12px;
+    padding: 8px;
+  }
+  
+  /* البطاقات */
+  .summary-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .card {
+    padding: 12px;
+  }
+  
+  .card h3 {
+    font-size: 14px;
+  }
+  
+  .card .amount {
+    font-size: 20px;
+  }
+  
+  /* أزرار */
+  .close-month-btn {
+    font-size: 14px;
+    padding: 8px 20px;
+  }
+  
+  /* رسائل الخطأ */
+  .flash-message {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .distribution-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tabs button {
+    min-width: 80px;
+    font-size: 11px;
+  }
+  
+  .balance-card-item {
+    padding: 8px;
+  }
+  
+  .balance-name {
+    font-size: 13px;
+  }
+  
+  .balance-amount {
+    font-size: 16px;
+  }
+}
+/* تحسين ظهور الخانات على الموبايل */
+.editable-input, .note-input {
+  background-color: #f8f9fa !important;
+  border: 1px solid #007bff !important;
+  border-radius: 6px !important;
+  padding: 8px !important;
+  font-size: 14px !important;
+  width: 100% !important;
+  color: #333 !important;
+  text-align: center !important;
+}
+
+.editable-input:focus, .note-input:focus {
+  outline: none !important;
+  border-color: #28a745 !important;
+  box-shadow: 0 0 5px rgba(40, 167, 69, 0.3) !important;
+}
+
+/* تحسين عرض الجدول على الموبايل */
+@media (max-width: 768px) {
+  .editable-input, .note-input {
+    padding: 6px !important;
+    font-size: 12px !important;
+    min-width: 70px !important;
+  }
+  
+  /* خلفية الخانات */
+  input, textarea, select {
+    background-color: #fff !important;
+    border: 1px solid #ccc !important;
+  }
+}

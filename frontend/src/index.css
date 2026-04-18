@@ -1,0 +1,57 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  direction: rtl;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+/* تحسينات للموبايل */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* للتمرير الأفقي للجداول */
+.month-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 15px;
+}
+
+/* تحسين حجم الخطوط للأجهزة الصغيرة */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  
+  input, button, select, textarea {
+    font-size: 16px; /* منع تكبير المتصفح التلقائي */
+  }
+}
+/* ضمان ظهور جميع العناصر */
+input, button, select, textarea {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* للخانات التي قد تكون مختفية */
+.amount-cell input, .note-cell input {
+  display: block !important;
+  width: 100% !important;
+  min-width: 80px !important;
+  background: white !important;
+  border: 1px solid #007bff !important;
+  padding: 6px !important;
+}

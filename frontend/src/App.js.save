@@ -1,0 +1,398 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import './App.css';
+
+const API_URL = 'http://localhost:8000/api';
+
+function App() {
+  const [user, setUser] = useState(null);
+  const [error, setError] = useState('');
+  const [monthData, setMonthData] = useState([]);
+  const [partners, setPartners] = useState([]);
+  const [partnerExpenses, setPartnerExpenses] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
+  const [activeTab, setActiveTab] = useState('mill');
+
+  const users = {
+    vodka: { password: 'vodka10', name: 'محمد', role: 'admin' },
+    hatab: { password: '1234', name: 'حاطب', role: 'viewer' }
+  };
+
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonth = now.getMonth() + 1;
+  const monthNames = ['يناير', 'فبراير', 'مارس', 'إبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const weekDays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+  const formatDate = (year, month, day) => {
+    const date = new Date(year, month - 1, day);
+    return `${weekDays[date.getDay()]} - ${day}/${month}/${year}`;
+  };
+
+  const fetchMonthData = async () => {
+    try {
+      const res = await axios.get(`${API_URL}/month-data/${currentYear}/${currentMonth}`);
+      setMonthData(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const fetchPartners = async () => {
+    try {
+      const res = await axios.get(`${API_URL}/partners`);
+      setPartners(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const fetchPartnerExpenses = async () => {
+    try {
+      const res = await axios.get(`${API_URL}/partner-expenses/${currentYear}/${currentMonth}`);
+      setPartnerExpenses(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    if (user) {
+      fetchMonthData();
+      fetchPartners();
+      fetchPartnerExpenses();
+    }
+  }, [user]);
+
+  const updateDay = async (day, field, value) => {
+    if (user.role !== 'admin') return;
+    
+    const dayData = monthData.find(d => d.day === day);
+    if (dayData && dayData.is_closed) {
+      setMessage('لا يمكن تعديل شهر مغلق');
+      setTimeout(() => setMessage(''), 3000);
+      return;
+    }
+
+    try {
+      const revenue = field === 'revenue' ? value : (dayData?.revenue || 0);
+      const expense = field === 'expense' ? value : (dayData?.expense || 0);
+      const note = field === 'note' ? value : (dayData?.note || '');
+      
+      await axios.put(`${API_URL}/update-day/${currentYear}/${currentMonth}/${day}`, null, {
+        params: { revenue, expense, note }
+      });
+      fetchMonthData();
+    } catch (err) {
+      setMessage(err.response?.data?.detail || 'حدث خطأ');
+      setTimeout(() => setMessage(''), 3000);
+    }
+  };
+
+  const updatePartnerExpense = async (day, partnerId, amount, note) => {
+    if (user.role !== 'admin') return;
+    
+    try {
+      await axios.put(`${API_URL}/update-partner-expense/${currentYear}/${currentMonth}/${day}/${partnerId}`, null, {
+        params: { amount: amount || 0, note: note || '' }
+      });
+      fetchPartnerExpenses();
+    } catch (err) {
+      setMessage(err.response?.data?.detail || 'حدث خطأ');
+      setTimeout(() => setMessage(''), 3000);
+    }
+  };
+
+  const closeMonth = async () => {
+    if (!window.confirm('هل أنت متأكد من إغلاق الشهر؟ لن يمكن التعديل عليه بعد الإغلاق')) return;
+    
+    setLoading(true);
+    try {
+      const res = await axios.post(`${API_URL}/close-month/${currentYear}/${currentMonth}`);
+      setMessage(res.data.message);
+      fetchMonthData();
+      fetchPartners();
+    } catch (err) {
+      setMessage(err.response?.data?.detail || 'حدث خطأ');
+    } finally {
+      setLoading(false);
+      setTimeout(() => setMessage(''), 3000);
+    }
+  };
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    const username = e.target.username.value;
+    const password = e.target.password.value;
+    if (users[username] && users[username].password === password) {
+      setUser(users[username]);
+      setError('');
+    } else {
+      setError('اسم المستخدم أو كلمة المرور غير صحيحة');
+    }
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    setMonthData([]);
+    setPartners([]);
+    setPartnerExpenses([]);
+  };
+
+  const totalRevenues = monthData.reduce((sum, d) => sum + (d.revenue || 0), 0);
+  const totalExpenses = monthData.reduce((sum, d) => sum + (d.expense || 0), 0);
+  const monthlyProfit = totalRevenues - totalExpenses;
+
+  // حساب إجمالي مصروفات كل شريك
+  const partnerTotals = {};
+  partners.forEach(p => {
+    partnerTotals[p.id] = partnerExpenses
+      .filter(e => e.partner_id === p.id)
+      .reduce((sum, e) => sum + (e.amount || 0), 0);
+  });
+
+  // حساب ربح كل شريك
+  const partnerProfits = partners.map(partner => ({
+    ...partner,
+    profit: (monthlyProfit * partner.percentage) / 100
+  }));
+
+  // حساب الرصيد الجديد لكل شريك
+  const partnerNewBalances = partners.map(partner => ({
+    name: partner.name,
+    oldBalance: partner.balance || 0,
+    profit: (monthlyProfit * partner.percentage) / 100,
+    expenses: partnerTotals[partner.id] || 0,
+    newBalance: (partner.balance || 0) + ((monthlyProfit * partner.percentage) / 100) - (partnerTotals[partner.id] || 0)
+  }));
+
+  const isMonthClosed = monthData.length > 0 && monthData[0]?.is_closed;
+
+  if (!user) {
+    return (
+      <div className="container">
+        <div className="login-container">
+          <div className="login-box">
+            <h1>🏭 نظام محاسبة الطاحونة</h1>
+            <h2>تسجيل الدخول</h2>
+            {error && <div className="error-message">{error}</div>}
+            <form onSubmit={handleLogin}>
+              <input type="text" name="username" placeholder="اسم المستخدم" required />
+              <input type="password" name="password" placeholder="كلمة المرور" required />
+              <button type="submit">دخول</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container">
+      <div className="dashboard-header">
+        <div className="header-left">
+          <h1>🏭 نظام محاسبة الطاحونة</h1>
+          <h3>الشهر: {monthNames[currentMonth - 1]} {currentYear}</h3>
+          {isMonthClosed && <span className="closed-badge">🔒 شهر مغلق</span>}
+        </div>
+        <div className="header-right">
+          <div className="user-info">
+            <span>مرحباً {user.name}</span>
+            <span className={`role-badge ${user.role === 'admin' ? 'admin' : 'viewer'}`}>
+              {user.role === 'admin' ? 'مدير (يمكنك التعديل)' : 'مشاهد (قراءة فقط)'}
+            </span>
+            <button onClick={handleLogout} className="logout-btn">تسجيل خروج</button>
+          </div>
+        </div>
+      </div>
+
+      {message && <div className="flash-message">{message}</div>}
+
+      {/* تبويبات */}
+      <div className="tabs">
+        <button className={activeTab === 'mill' ? 'active' : ''} onClick={() => setActiveTab('mill')}>🏭 الطاحونة</button>
+        <button className={activeTab === 'partners' ? 'active' : ''} onClick={() => setActiveTab('partners')}>👥 مصروفات الشركاء</button>
+      </div>
+
+      {/* تبويب الطاحونة */}
+      {activeTab === 'mill' && (
+        <>
+          {user.role === 'admin' && !isMonthClosed && (
+            <div className="close-month-container">
+              <button onClick={closeMonth} disabled={loading} className="close-month-btn">
+                {loading ? 'جاري الإغلاق...' : '🔒 إغلاق الشهر'}
+              </button>
+            </div>
+          )}
+
+          <div className="month-table-container">
+            <table className="month-table">
+              <thead>
+                <tr>
+                  <th>اليوم والتاريخ</th>
+                  <th>الإيراد (ج.م)</th>
+                  <th>المصروف (ج.م)</th>
+                  <th>الملاحظات</th>
+                </tr>
+              </thead>
+              <tbody>
+                {monthData.map((day) => (
+                  <tr key={day.day} className={day.is_closed ? 'closed-row' : ''}>
+                    <td className="date-cell">{formatDate(currentYear, currentMonth, day.day)}</td>
+                    <td className="amount-cell">
+                      {user.role === 'admin' && !day.is_closed ? (
+                        <input type="number" value={day.revenue || ''} onChange={(e) => updateDay(day.day, 'revenue', parseFloat(e.target.value) || 0)} placeholder="0" className="editable-input" />
+                      ) : (
+                        <span>{(day.revenue || 0).toFixed(2)}</span>
+                      )}
+                    </td>
+                    <td className="amount-cell">
+                      {user.role === 'admin' && !day.is_closed ? (
+                        <input type="number" value={day.expense || ''} onChange={(e) => updateDay(day.day, 'expense', parseFloat(e.target.value) || 0)} placeholder="0" className="editable-input" />
+                      ) : (
+                        <span>{(day.expense || 0).toFixed(2)}</span>
+                      )}
+                    </td>
+                    <td className="note-cell">
+                      {user.role === 'admin' && !day.is_closed ? (
+                        <input type="text" value={day.note || ''} onChange={(e) => updateDay(day.day, 'note', e.target.value)} placeholder="ملاحظات..." className="note-input" />
+                      ) : (
+                        <span>{day.note || '-'}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="total-row">
+                  <td className="total-label">الإجمالي</td>
+                  <td className="total-amount revenue-total">{totalRevenues.toFixed(2)} ج.م</td>
+                  <td className="total-amount expense-total">{totalExpenses.toFixed(2)} ج.م</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div className="profit-section">
+            <div className={`profit-box ${monthlyProfit >= 0 ? 'positive' : 'negative'}`}>
+              <h3>📊 الربح الشهري</h3>
+              <div className="profit-calculation">
+                <span className="revenue">{totalRevenues.toFixed(2)}</span>
+                <span> - </span>
+                <span className="expense">{totalExpenses.toFixed(2)}</span>
+                <span> = </span>
+                <span className="result">{monthlyProfit.toFixed(2)} ج.م</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="distribution-section">
+            <h3>👥 توزيع الأرباح على الشركاء</h3>
+            <div className="distribution-grid">
+              {partnerProfits.map((partner, index) => (
+                <div key={index} className="distribution-card">
+                  <span className="partner-name">{partner.name}</span>
+                  <span className="partner-percentage">({partner.percentage.toFixed(2)}%)</span>
+                  <span className={`partner-profit ${partner.profit >= 0 ? 'positive' : 'negative'}`}>
+                    {partner.profit.toFixed(2)} ج.م
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* تبويب مصروفات الشركاء */}
+      {activeTab === 'partners' && (
+        <div className="partners-expenses-container">
+          <div className="month-table-container">
+            <table className="month-table">
+              <thead>
+                <tr>
+                  <th>اليوم والتاريخ</th>
+                  {partners.map(p => <th key={p.id}>مصروف {p.name}</th>)}
+                  <th>الملاحظات</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Array.from({ length: 30 }, (_, i) => i + 1).map(day => {
+                  const dayExpenses = {};
+                  partners.forEach(p => {
+                    const exp = partnerExpenses.find(e => e.day === day && e.partner_id === p.id);
+                    dayExpenses[p.id] = exp || { amount: 0, note: '' };
+                  });
+                  return (
+                    <tr key={day}>
+                      <td className="date-cell">{formatDate(currentYear, currentMonth, day)}</td>
+                      {partners.map(p => (
+                        <td key={p.id} className="amount-cell">
+                          {user.role === 'admin' && !isMonthClosed ? (
+                            <input
+                              type="number"
+                              value={dayExpenses[p.id].amount || ''}
+                              onChange={(e) => updatePartnerExpense(day, p.id, parseFloat(e.target.value) || 0, dayExpenses[p.id].note)}
+                              placeholder="0"
+                              className="editable-input"
+                            />
+                          ) : (
+                            <span>{(dayExpenses[p.id].amount || 0).toFixed(2)}</span>
+                          )}
+                        </td>
+                      ))}
+                      <td className="note-cell">
+                        {user.role === 'admin' && !isMonthClosed ? (
+                          <input
+                            type="text"
+                            value={dayExpenses[partners[0]?.id]?.note || ''}
+                            onChange={(e) => partners.forEach(p => updatePartnerExpense(day, p.id, dayExpenses[p.id]?.amount || 0, e.target.value))}
+                            placeholder="ملاحظات..."
+                            className="note-input"
+                          />
+                        ) : (
+                          <span>{dayExpenses[partners[0]?.id]?.note || '-'}</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+                 {/* حساب الرصيد الجديد لكل شريك */}
+          <div className="balance-calculation-section">
+            <h3>💰 حساب الرصيد الجاري للشركاء</h3>
+            <div className="balance-grid">
+              {partnerNewBalances.map((partner, index) => (
+                <div key={index} className="balance-card">
+                  <h4>{partner.name}</h4>
+                  <div className="balance-details">
+                    <div className="balance-line">
+                      <span>الرصيد السابق:</span>
+                      <span>{partner.oldBalance.toFixed(2)} ج.م</span>
+                    </div>
+                    <div className="balance-line">
+                      <span>+ ربح الشهر:</span>
+                      <span className="positive">{partner.profit.toFixed(2)} ج.م</span>
+                    </div>
+                    <div className="balance-line">
+                      <span>- إجمالي المصروفات:</span>
+                      <span className="negative">{partner.expenses.toFixed(2)} ج.م</span>
+                    </div>
+                    <div className="balance-line total">
+                      <span>الرصيد الجديد:</span>
+                      <span className={partner.newBalance >= 0 ? 'positive' : 'negative'}>
+                        {partner.newBalance.toFixed(2)} ج.م
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
