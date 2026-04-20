@@ -3,8 +3,11 @@ from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-# استخدام متغير البيئة من Render أو الاتصال المحلي
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://feed_user:feed123@localhost/feed_company")
+
+# إصلاح مشكلة postgres -> postgresql
+if DATABASE_URL and DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

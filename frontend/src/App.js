@@ -11,9 +11,7 @@ const getApiUrl = () => {
   // على الشبكة المحلية
   return `http://${hostname}:8000/api`;
 };
-
-const API_URL = getApiUrl();
-
+const API_URL = 'https://kali-wild-watmill-accountingerfall-1251.fly.dev/api';
 console.log('API URL:', API_URL); // للتأكد
 
 function App() {

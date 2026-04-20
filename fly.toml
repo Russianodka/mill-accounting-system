@@ -1,0 +1,26 @@
+app = 'kali-wild-watmill-accountingerfall-1251'
+primary_region = 'fra'
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DATABASE_URL = "postgres://postgres:vuINT6zrRnexu6V@mill-db.flycast:5432"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[statics]]
+    guest_path = "/app/frontend/build"
+    url_prefix = "/"
+
+  [[http_service.checks]]
+    grace_period = '30s'
+    interval = '15s'
+    method = 'GET'
+    path = '/health'
+    timeout = '5s'
