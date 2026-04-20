@@ -1,5 +1,5 @@
-app = 'kali-wild-watmill-accountingerfall-1251'
-primary_region = 'fra'
+app = "kali-wild-watmill-accountingerfall-1251"
+primary_region = "fra"
 
 [build]
   dockerfile = "Dockerfile"
@@ -19,8 +19,8 @@ primary_region = 'fra'
     url_prefix = "/"
 
   [[http_service.checks]]
-    grace_period = '30s'
-    interval = '15s'
-    method = 'GET'
-    path = '/health'
-    timeout = '5s'
+    grace_period = "30s"
+    interval = "15s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
